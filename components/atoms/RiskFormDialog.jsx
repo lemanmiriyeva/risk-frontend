@@ -15,6 +15,7 @@ import Autocomplete from '@mui/material/Autocomplete';
 import CircularProgress from '@mui/material/CircularProgress';
 import {NEXT_API_ENDPOINTS} from "@/app/urls";
 import {service_api} from "@/app/service";
+import {useRiskConfig} from "@/components/atoms/rcsa/useRiskConfig";
 
 export const TREATMENT_OPTIONS = [
     {value: 'prevention', label: 'Qarşısının alınması'},
@@ -43,7 +44,6 @@ const EMPTY_FORM = {
     designation: '',
     legal_basis: '',
     international_framework: '',
-    national_legal_reference: '',
     asset_value: 1,
     probability: 1,
     impact: 1,
@@ -56,6 +56,7 @@ const EMPTY_FORM = {
 };
 
 export default function RiskFormDialog({open, onClose, onSubmit, initialData, loading}) {
+    const showFramework = useRiskConfig().show_international_framework;
     const [form, setForm] = useState(EMPTY_FORM);
     const [errors, setErrors] = useState({});
 
@@ -166,20 +167,15 @@ export default function RiskFormDialog({open, onClose, onSubmit, initialData, lo
                             value={form.legal_basis} onChange={handleChange('legal_basis')} disabled={loading}
                         />
                     </Grid>
-                    <Grid item xs={12} sm={6}>
-                        <TextField
-                            fullWidth multiline minRows={2} label="Beynəlxalq çərçivələr / Çərçivə istinadı"
-                            value={form.international_framework}
-                            onChange={handleChange('international_framework')} disabled={loading}
-                        />
-                    </Grid>
-                    <Grid item xs={12}>
-                        <TextField
-                            fullWidth multiline minRows={2} label="Milli hüquqi istinad"
-                            value={form.national_legal_reference}
-                            onChange={handleChange('national_legal_reference')} disabled={loading}
-                        />
-                    </Grid>
+                    {showFramework && (
+                        <Grid item xs={12} sm={6}>
+                            <TextField
+                                fullWidth multiline minRows={2} label="Beynəlxalq çərçivələr / Çərçivə istinadı"
+                                value={form.international_framework}
+                                onChange={handleChange('international_framework')} disabled={loading}
+                            />
+                        </Grid>
+                    )}
 
                     <Grid item xs={12} sm={4}>
                         <TextField

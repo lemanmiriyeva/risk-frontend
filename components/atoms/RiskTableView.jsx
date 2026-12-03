@@ -20,6 +20,7 @@ import {useAppSelector} from "@/lib/hooks";
 import {handleError, logPageView} from "@/app/utils";
 import {NEXT_API_ENDPOINTS} from "@/app/urls";
 import {service_api} from "@/app/service";
+import {useRiskConfig} from "@/components/atoms/rcsa/useRiskConfig";
 import {DATA_GRID_LOCALE_AZ} from "@/lib/dataGridLocaleAz";
 import {TREATMENT_OPTIONS, RISK_LEVEL_META} from "./RiskFormDialog";
 import ExcelJS from 'exceljs';
@@ -58,6 +59,7 @@ function DetailField({label, value}) {
 }
 
 function RiskDetailDialog({row, onClose, treatmentLabel}) {
+    const showFramework = useRiskConfig().show_international_framework;
     if (!row) return null;
     const level = LEVEL_COLORS[row.risk_level] || LEVEL_COLORS.low;
     const meta = RISK_LEVEL_META[row.risk_level] || RISK_LEVEL_META.low;
@@ -92,8 +94,7 @@ function RiskDetailDialog({row, onClose, treatmentLabel}) {
                 </Box>
                 <Box sx={{borderTop: `1px solid ${C.line}`, pt: 2, mb: 2}}>
                     <DetailField label="Hüquqi əsas" value={row.legal_basis}/>
-                    <DetailField label="Beynəlxalq çərçivələr / Çərçivə istinadı" value={row.international_framework}/>
-                    <DetailField label="Milli hüquqi istinad" value={row.national_legal_reference}/>
+                    {showFramework && <DetailField label="Beynəlxalq çərçivələr / Çərçivə istinadı" value={row.international_framework}/>}
                 </Box>
                 <Box sx={{borderTop: `1px solid ${C.line}`, pt: 2, mb: 2, display: 'grid', gridTemplateColumns: {xs: '1fr', sm: '1fr 1fr 1fr'}, gap: 2}}>
                     <DetailField label="Aktivin dəyəri (H)" value={row.asset_value}/>
@@ -172,6 +173,7 @@ export default function RiskTableView() {
     const userState = useAppSelector((state) => state.user);
     const isLoaded = userState?.isLoaded;
     const isRoot = !!userState?.is_superuser;
+    const showFramework = useRiskConfig().show_international_framework;
 
     const [rows, setRows] = useState([]);
     const [count, setCount] = useState(0);
@@ -268,8 +270,7 @@ export default function RiskTableView() {
         }
         cols.push(
             {field: 'legal_basis', headerName: 'Hüquqi əsas', width: 220},
-            {field: 'international_framework', headerName: 'Beynəlxalq çərçivə / istinad', width: 220},
-            {field: 'national_legal_reference', headerName: 'Milli hüquqi istinad', width: 220},
+            ...(showFramework ? [{field: 'international_framework', headerName: 'Beynəlxalq çərçivə / istinad', width: 220}] : []),
             {field: 'asset_value', headerName: 'Aktivin dəyəri (H)', width: 110, renderCell: (p) => (
                     <Typography sx={{fontFamily: 'var(--font-mono)', fontSize: 12.5}}>{p.value ?? '—'}</Typography>
                 )},
@@ -331,7 +332,7 @@ export default function RiskTableView() {
             },
         );
         return cols;
-    }, [treatmentLabel, isRoot]);
+    }, [treatmentLabel, isRoot, showFramework]);
 
     const exportToExcel = async () => {
         const workbook = new ExcelJS.Workbook();

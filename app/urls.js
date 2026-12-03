@@ -20,7 +20,13 @@ export const DJANGO_API_ENDPOINTS = {
         LIST: API_URL + "/api/risk/",
         DETAIL: API_URL + "/api/risk/",
         LOGS: API_URL + "/api/risk/logs/",
-        EXPORT_LOG: API_URL + "/api/risk/export-log/"
+        EXPORT_LOG: API_URL + "/api/risk/export-log/",
+        CONFIG: API_URL + "/api/risk/config/"
+    },
+
+    // RCSA - bütün sorğular app/api/rcsa/[...path] proxy-si ilə
+    RCSA: {
+        BASE: API_URL + "/api/rcsa/",
     },
 
     ACTIVITY_LOGS: {
@@ -125,7 +131,31 @@ export const NEXT_API_ENDPOINTS = {
         DETAIL: "risk/",
         LOGS: "risk/logs/",
         EXPORT_LOG: 'risk/export-log/',
+        CONFIG: "risk/config/",
 
+    },
+
+    RCSA: {
+        ME: "rcsa/me/",
+        RISKS: "rcsa/risks/",
+        OWNERS: "rcsa/owners/",
+        CONTROLS: "rcsa/controls/",
+        CONTROL: (id) => `rcsa/controls/${id}/`,
+        CONTROL_RISKS: (id) => `rcsa/controls/${id}/risks/`,
+        CAMPAIGNS: "rcsa/campaigns/",
+        CAMPAIGN: (id) => `rcsa/campaigns/${id}/`,
+        CAMPAIGN_CLOSE: (id) => `rcsa/campaigns/${id}/close/`,
+        CAMPAIGN_ASSESSMENTS: (id) => `rcsa/campaigns/${id}/assessments/`,
+        CAMPAIGN_RISKS: (id) => `rcsa/campaigns/${id}/risks/`,
+        ASSESSMENT: (id) => `rcsa/assessments/${id}/`,
+        ASSESSMENT_SUBMIT: (id) => `rcsa/assessments/${id}/submit/`,
+        ASSESSMENT_VALIDATE: (id) => `rcsa/assessments/${id}/validate/`,
+        ASSESSMENT_EVIDENCE: (id) => `rcsa/assessments/${id}/evidence/`,
+        EVIDENCE: (id) => `rcsa/evidence/${id}/`,
+        EVIDENCE_DOWNLOAD: (id) => `rcsa/evidence/${id}/download/`,
+        SNAPSHOT_EXPERT: (id) => `rcsa/snapshots/${id}/expert/`,
+        TEMPLATE: "rcsa/template/",
+        IMPORT: "rcsa/import/",
     },
 
     ACTIVITY_LOGS: {

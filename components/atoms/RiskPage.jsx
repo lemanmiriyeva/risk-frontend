@@ -22,6 +22,7 @@ import {useAppSelector} from "@/lib/hooks";
 import {handleError} from "@/app/utils";
 import {NEXT_API_ENDPOINTS} from "@/app/urls";
 import {service_api} from "@/app/service";
+import {useRiskConfig} from "@/components/atoms/rcsa/useRiskConfig";
 import {DATA_GRID_LOCALE_AZ} from "@/lib/dataGridLocaleAz";
 import RiskFormDialog, {TREATMENT_OPTIONS, RISK_LEVEL_META} from "./RiskFormDialog";
 import {C, FONT_STACK} from "@/components/theme/tokens";
@@ -72,6 +73,7 @@ function DetailField({label, value}) {
 }
 
 function RiskDetailDialog({row, onClose, treatmentLabel}) {
+    const showFramework = useRiskConfig().show_international_framework;
     if (!row) return null;
     const level = LEVEL_COLORS[row.risk_level] || LEVEL_COLORS.low;
     const meta = RISK_LEVEL_META[row.risk_level] || RISK_LEVEL_META.low;
@@ -112,8 +114,7 @@ function RiskDetailDialog({row, onClose, treatmentLabel}) {
                 </Box>
                 <Box sx={{borderTop: `1px solid ${C.line}`, pt: 2, mb: 2}}>
                     <DetailField label="Hüquqi əsas" value={row.legal_basis}/>
-                    <DetailField label="Beynəlxalq çərçivələr / Çərçivə istinadı" value={row.international_framework}/>
-                    <DetailField label="Milli hüquqi istinad" value={row.national_legal_reference}/>
+                    {showFramework && <DetailField label="Beynəlxalq çərçivələr / Çərçivə istinadı" value={row.international_framework}/>}
                 </Box>
                 <Box sx={{borderTop: `1px solid ${C.line}`, pt: 2, mb: 2, display: 'grid', gridTemplateColumns: {xs: '1fr', sm: '1fr 1fr 1fr'}, gap: 2}}>
                     <DetailField label="Aktivin dəyəri (H)" value={row.asset_value}/>

@@ -118,6 +118,7 @@ export const MODULE_ACCENTS = {
     telimler: '#0E8A9A',
     muracietler: '#D9731A',
     teqvim: '#0E7C66',
+    yemek: '#D1481F',
     'inzibatci-paneli': '#173560',
 };
 export const DEFAULT_MODULE_ACCENT = BRAND.navy600;

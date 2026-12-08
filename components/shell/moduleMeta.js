@@ -11,6 +11,7 @@ import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import ConfirmationNumberOutlinedIcon from '@mui/icons-material/ConfirmationNumberOutlined';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+import RestaurantMenuOutlinedIcon from '@mui/icons-material/RestaurantMenuOutlined';
 import WidgetsOutlinedIcon from '@mui/icons-material/WidgetsOutlined';
 import {service_api} from "@/app/service";
 import {NEXT_API_ENDPOINTS} from "@/app/urls";
@@ -29,6 +30,7 @@ const ICONS = {
     muracietler: ConfirmationNumberOutlinedIcon,
     teqvim: CalendarMonthOutlinedIcon,
     struktur: AccountTreeOutlinedIcon,
+    yemek: RestaurantMenuOutlinedIcon,
 };
 
 export function moduleIcon(urlEndpoint) {

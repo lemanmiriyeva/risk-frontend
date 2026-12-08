@@ -109,6 +109,11 @@ export const DJANGO_API_ENDPOINTS = {
         BASE: API_URL + "/api/structure/",
     },
 
+    // Gündəlik yemək menyusu - bütün sorğular app/api/meals/[...path] proxy-si ilə
+    MEALS: {
+        BASE: API_URL + "/api/meals/",
+    },
+
 }
 
 export const NEXT_API_ENDPOINTS = {
@@ -243,6 +248,21 @@ export const NEXT_API_ENDPOINTS = {
 
     STRUCTURE: {
         LIST: "structure/",
+    },
+
+    MEALS: {
+        WEEK: "meals/week/",
+        RESPOND_MANY: "meals/respond/",
+        DAYS: "meals/days/",
+        DAY: (id) => `meals/days/${id}/`,
+        DAY_RESPONSE: (id) => `meals/days/${id}/response/`,
+        DAY_COMMENTS: (id) => `meals/days/${id}/comments/`,
+        DAY_COPY: (id) => `meals/days/${id}/copy/`,
+        COMMENT: (id) => `meals/comments/${id}/`,
+        REPORT: "meals/admin/report/",
+        REPORT_EXPORT: "meals/admin/report/export/",
+        TEMPLATE: "meals/admin/template/",
+        IMPORT: "meals/admin/import/",
     },
 
     AGENDA: {

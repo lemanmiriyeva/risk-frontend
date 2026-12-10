@@ -21,7 +21,9 @@ export const DJANGO_API_ENDPOINTS = {
         DETAIL: API_URL + "/api/risk/",
         LOGS: API_URL + "/api/risk/logs/",
         EXPORT_LOG: API_URL + "/api/risk/export-log/",
-        CONFIG: API_URL + "/api/risk/config/"
+        CONFIG: API_URL + "/api/risk/config/",
+        TEMPLATE: API_URL + "/api/risk/template/",
+        IMPORT: API_URL + "/api/risk/import/",
     },
 
     // RCSA - bütün sorğular app/api/rcsa/[...path] proxy-si ilə
@@ -137,6 +139,8 @@ export const NEXT_API_ENDPOINTS = {
         LOGS: "risk/logs/",
         EXPORT_LOG: 'risk/export-log/',
         CONFIG: "risk/config/",
+        TEMPLATE: "risk/template/",
+        IMPORT: "risk/import/",
 
     },
 

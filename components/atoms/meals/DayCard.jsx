@@ -85,7 +85,6 @@ export default function DayCard({day, now, onResponded, onReload}) {
         );
     }
 
-    const kcal = day.items.reduce((s, i) => s + (i.calories || 0), 0);
     const left = day.can_respond ? remaining(day.deadline, now) : null;
     return (
         <Box sx={{...panelSx, borderColor: border, boxShadow: day.is_today ? '0 8px 26px rgba(209,72,31,0.14)' : undefined, display: 'flex', flexDirection: 'column'}}>
@@ -103,18 +102,12 @@ export default function DayCard({day, now, onResponded, onReload}) {
                                     <Typography key={i.id} sx={{fontSize: 14, lineHeight: 1.4, fontWeight: 550}}>
                                         {i.name}
                                         {i.is_vegetarian && <GrassOutlinedIcon titleAccess="Vegetarian" sx={{fontSize: 15, color: OK_COLOR, ml: 0.5, verticalAlign: 'text-bottom'}}/>}
-                                        {(i.calories || i.allergens) && (
-                                            <Box component="span" sx={{fontSize: 11.5, fontWeight: 400, color: C.inkFaint, ml: 0.75}}>
-                                                {[i.calories ? `${i.calories} kkal` : null, i.allergens ? `allergen: ${i.allergens}` : null].filter(Boolean).join(' · ')}
-                                            </Box>
-                                        )}
                                     </Typography>
                                 ))}
                             </Box>
                         </Box>
                     );
                 })}
-                {kcal > 0 && <Typography sx={{fontSize: 12, color: C.inkFaint, mt: 0.5}}>Cəmi təxminən {kcal} kkal</Typography>}
             </Box>
 
             <Box sx={{px: 2, pb: 1.5}}>

@@ -62,7 +62,7 @@ export default function ExcelTab() {
         <Box sx={{display: 'grid', gap: 2.5, maxWidth: 980}}>
             <Step n={1} title="Şablonu yükləyin">
                 <Typography sx={{fontSize: 13.5, color: C.inkMuted, mb: 2}}>
-                    Şablonda «Risklər», «Nəzarətlər» və «Risk-Nəzarət» vərəqləri var; açılan siyahılar və 1-5 şkalası yoxlaması qurulub. «Təlimat» vərəqində qaydalar yazılıb.
+                    Şablonda «Risklər», «Nəzarətlər» və «Risk-Nəzarət» vərəqləri var. Reyestr faylı da (<b>«Risklər reyestri»</b> və <b>«RCSA»</b> vərəqləri) birbaşa yüklənə bilər: «Risklər reyestri» risk cədvəlinə, «RCSA» nəzarətlərə düşür və risk-nəzarət əlaqələri avtomatik qurulur.
                 </Typography>
                 <Box sx={{display: 'flex', gap: 1.5, flexWrap: 'wrap'}}>
                     <Button variant="contained" startIcon={<FileDownloadOutlinedIcon/>} onClick={() => download(false)} sx={{textTransform: 'none', fontWeight: 600}}>Boş şablonu yüklə</Button>

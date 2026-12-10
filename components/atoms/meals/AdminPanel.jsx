@@ -20,7 +20,7 @@ import {C, SERIF_STACK} from "@/components/theme/tokens";
 import {EmptyState, dialogPaperSx, panelSx} from "@/components/atoms/bulletin/bulletinShared";
 import {ACCENT, CATEGORIES, OK_COLOR, addDays, dayMonth, errorText, fullDate, saveBlob, toIso, weekdayName} from "./mealsShared";
 
-const EMPTY_ITEM = {category: 'main', name: '', calories: '', is_vegetarian: false, allergens: ''};
+const EMPTY_ITEM = {category: 'main', name: '', is_vegetarian: false};
 
 /* ------------------------------ Menyu redaktoru ------------------------------ */
 
@@ -29,7 +29,7 @@ function MenuEditor({initial, onClose, onSaved}) {
     const isEdit = !!initial?.id;
     const [date, setDate] = useState(initial?.date || '');
     const [note, setNote] = useState(initial?.note || '');
-    const [items, setItems] = useState(initial?.items?.length ? initial.items.map((i) => ({...EMPTY_ITEM, ...i, calories: i.calories ?? ''})) : [{...EMPTY_ITEM, category: 'soup'}, {...EMPTY_ITEM}]);
+    const [items, setItems] = useState(initial?.items?.length ? initial.items.map((i) => ({...EMPTY_ITEM, ...i})) : [{...EMPTY_ITEM, category: 'soup'}, {...EMPTY_ITEM}]);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
 
@@ -41,8 +41,7 @@ function MenuEditor({initial, onClose, onSaved}) {
             const body = {
                 date, note,
                 items: items.filter((i) => i.name.trim()).map((i) => ({
-                    category: i.category, name: i.name.trim(), calories: i.calories === '' ? null : Number(i.calories),
-                    is_vegetarian: i.is_vegetarian, allergens: i.allergens,
+                    category: i.category, name: i.name.trim(), is_vegetarian: i.is_vegetarian,
                 })),
             };
             await service_api.post(NEXT_API_ENDPOINTS.MEALS.DAYS, body);
@@ -67,9 +66,7 @@ function MenuEditor({initial, onClose, onSaved}) {
                             {CATEGORIES.map((c) => <MenuItem key={c.value} value={c.value}>{c.label}</MenuItem>)}
                         </TextField>
                         <TextField size="small" label="Yeməyin adı" value={it.name} onChange={(e) => setItem(idx, {name: e.target.value})} disabled={busy} sx={{gridColumn: {xs: 'span 2', md: 'auto'}}}/>
-                        <TextField size="small" type="number" label="kkal" value={it.calories} onChange={(e) => setItem(idx, {calories: e.target.value})} disabled={busy} inputProps={{min: 0, max: 5000}}/>
                         <FormControlLabel disabled={busy} control={<Checkbox checked={it.is_vegetarian} onChange={(e) => setItem(idx, {is_vegetarian: e.target.checked})}/>} label="Vegetarian"/>
-                        <TextField size="small" label="Allergen" value={it.allergens} onChange={(e) => setItem(idx, {allergens: e.target.value})} disabled={busy}/>
                         <IconButton aria-label="Sətri sil" onClick={() => setItems(items.filter((_, i) => i !== idx))} disabled={busy || items.length === 1}><DeleteOutlineIcon/></IconButton>
                     </Box>
                 ))}

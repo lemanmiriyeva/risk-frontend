@@ -24,6 +24,8 @@ import {NEXT_API_ENDPOINTS} from "@/app/urls";
 import {service_api} from "@/app/service";
 import {useRiskConfig} from "@/components/atoms/rcsa/useRiskConfig";
 import {DATA_GRID_LOCALE_AZ} from "@/lib/dataGridLocaleAz";
+import RiskExcelDialog from "./RiskExcelDialog";
+import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
 import RiskFormDialog, {TREATMENT_OPTIONS, RISK_LEVEL_META} from "./RiskFormDialog";
 import {C, FONT_STACK} from "@/components/theme/tokens";
 
@@ -196,6 +198,7 @@ export default function RiskRegistryPage() {
 
     const [rows, setRows] = useState([]);
     const [count, setCount] = useState(0);
+    const [excelOpen, setExcelOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const [search, setSearch] = useState('');
@@ -488,6 +491,15 @@ export default function RiskRegistryPage() {
                             <Box component="span" sx={{color: C.ink, fontWeight: 700}}>{count}</Box> risk qeydi tapıldı
                         </Typography>
 
+                        <Box sx={{display: 'flex', gap: 1.5, flexWrap: 'wrap'}}>
+                        <Button
+                            variant="outlined"
+                            startIcon={<UploadFileOutlinedIcon/>}
+                            onClick={() => setExcelOpen(true)}
+                            sx={{textTransform: 'none', fontSize: 13.5, fontWeight: 500, borderRadius: '4px', px: 2.5, py: 1}}
+                        >
+                            Excel ilə yüklə
+                        </Button>
                         <Button
                             variant="contained"
                             startIcon={<AddIcon/>}
@@ -510,6 +522,7 @@ export default function RiskRegistryPage() {
                         >
                             Risk yarat
                         </Button>
+                        </Box>
                     </Box>
                 </Box>
 
@@ -614,6 +627,7 @@ export default function RiskRegistryPage() {
                 </Box>
             </Box>
 
+            <RiskExcelDialog open={excelOpen} onClose={() => setExcelOpen(false)} onImported={fetchRisks}/>
             <RiskFormDialog
                 open={formOpen}
                 onClose={() => setFormOpen(false)}

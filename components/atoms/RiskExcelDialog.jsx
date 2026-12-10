@@ -61,8 +61,8 @@ export default function RiskExcelDialog({open, onClose, onImported}) {
             <DialogTitle sx={{fontWeight: 600}}>Excel ilə risk yükləmə</DialogTitle>
             <DialogContent>
                 <Typography sx={{fontSize: 13.5, color: C.inkMuted, mb: 2}}>
-                    Yalnız risk vərəqi emal olunur («Risklər» şablonu və ya «Risklər reyestri» faylı). Nəzarətlər və risk-nəzarət əlaqələri
-                    üçün RCSA səhifəsindən eyni faylı yükləyin. Fayl əvvəlcə <b>yoxlanılır</b>, xəta yoxdursa təsdiqləyib daxil edirsiniz.
+                    «Risklər» / «Risklər reyestri» vərəqi risk cədvəlinə düşür. Faylda «RCSA» (və ya «Nəzarətlər», «Risk-Nəzarət») vərəqi də
+                    varsa, nəzarətlər və risk-nəzarət əlaqələri RCSA-ya da əlavə olunur (RCSA kataloqunu idarə etmək icazəsi olanlar üçün). Fayl əvvəlcə <b>yoxlanılır</b>, xəta yoxdursa təsdiqləyib daxil edirsiniz.
                 </Typography>
                 <Box sx={{display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap'}}>
                     <Button variant="outlined" startIcon={<FileDownloadOutlinedIcon/>} onClick={download} sx={{textTransform: 'none', fontWeight: 600}}>Şablonu yüklə</Button>
@@ -101,7 +101,9 @@ export default function RiskExcelDialog({open, onClose, onImported}) {
                 {s && (
                     <Box sx={{mt: 2.5}}>
                         <Alert icon={<CheckCircleOutlineIcon/>} severity="success">
-                            {done ? 'Risklər uğurla daxil edildi' : 'Fayl düzgündür. Tətbiq olunacaq'}: {s.risks.created} yeni · {s.risks.updated} yenilənən risk.
+                            {done ? 'Risklər uğurla daxil edildi' : 'Fayl düzgündür. Tətbiq olunacaq'}: {s.risks.created} yeni · {s.risks.updated} yenilənən risk
+                            {s.controls && (s.controls.created + s.controls.updated + s.links.created + s.links.existing > 0)
+                                ? `; ${s.controls.created} yeni · ${s.controls.updated} yenilənən nəzarət; ${s.links.created} yeni risk-nəzarət əlaqəsi (RCSA).` : '.'}
                         </Alert>
                     </Box>
                 )}

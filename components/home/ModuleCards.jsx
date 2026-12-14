@@ -28,7 +28,10 @@ export default function ModuleCards({modules, loading}) {
                                 justifyContent: 'center', color: accent, backgroundColor: `${accent}14`}}>
                                 <Icon sx={{fontSize: 24}}/>
                             </Box>
-                            <Typography sx={{fontSize: 16, fontWeight: 700, color: BRAND.navy900, lineHeight: 1.3}}>{m.title}</Typography>
+                            <Typography sx={{fontSize: 16, fontWeight: 700, color: BRAND.navy900, lineHeight: 1.3}}>
+                                {m.title}
+                                {m.is_hidden && <Box component="span" title="Yalnız superuser görür" sx={{ml: 1, fontSize: 10, fontWeight: 800, color: '#fff', backgroundColor: C.inkMuted, borderRadius: '6px', px: '6px', py: '1px', verticalAlign: 'middle'}}>GİZLİ</Box>}
+                            </Typography>
                             <Typography sx={{fontSize: 13, color: C.inkMuted, mt: 0.75, lineHeight: 1.5, flex: 1,
                                 display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden'}}>
                                 {m.description || subs}

@@ -9,6 +9,7 @@ import InputLabel from '@mui/material/InputLabel';
 import Checkbox from '@mui/material/Checkbox';
 import CircularProgress from '@mui/material/CircularProgress';
 import Tooltip from '@mui/material/Tooltip';
+import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import SearchIcon from '@mui/icons-material/Search';
@@ -26,6 +27,7 @@ import {handleError} from "@/app/utils";
 import {NEXT_API_ENDPOINTS} from "@/app/urls";
 import {service_api} from "@/app/service";
 import {C} from "@/components/theme/tokens";
+import {refreshUserModules} from "@/components/shell/moduleMeta";
 
 
 const cardSx = {
@@ -112,6 +114,28 @@ function OrgAccessMatrix() {
         }
     }
 
+    async function toggleHidden(moduleId, grant) {
+        const key = `module_hidden:${moduleId}`;
+        setSavingKey(key);
+        try {
+            await service_api.post(NEXT_API_ENDPOINTS.CORE.MODULE_ORG_ACCESS, {target: 'module_hidden', id: moduleId, grant});
+            setData(prev => {
+                if (!prev) return prev;
+                const next = structuredClone(prev);
+                const m = next.modules.find(m => m.id === moduleId);
+                if (m) m.is_hidden = grant;
+                return next;
+            });
+            // Yan menyu və ana səhifə yenilənsin
+            refreshUserModules();
+            enqueueSnackbar(grant ? 'Modul gizlədildi: yalnız superuser görür.' : 'Modul yenidən göstərilir.', {variant: 'success'});
+        } catch (err) {
+            enqueueSnackbar(handleError(err), {variant: 'error'});
+        } finally {
+            setSavingKey(null);
+        }
+    }
+
     if (loading) {
         return <Box sx={{display: 'flex', justifyContent: 'center', py: 6}}><CircularProgress size={26} sx={{color: C.gold}}/></Box>;
     }
@@ -127,7 +151,7 @@ function OrgAccessMatrix() {
 
     return (
         <Box sx={{overflowX: 'auto'}}>
-            <Box sx={{display: 'table', width: '100%', borderCollapse: 'collapse', minWidth: 420 + data.organizations.length * 120}}>
+            <Box sx={{display: 'table', width: '100%', borderCollapse: 'collapse', minWidth: 530 + data.organizations.length * 120}}>
                 {/* header */}
                 <Box sx={{display: 'table-row'}}>
                     <Box sx={{
@@ -142,6 +166,12 @@ function OrgAccessMatrix() {
                         borderBottom: `1px solid ${C.lineStrong}`, textAlign: 'center', minWidth: 110,
                     }}>
                         Hər kəsə açıq
+                    </Box>
+                    <Box sx={{
+                        display: 'table-cell', p: 1.25, fontSize: 11.5, fontWeight: 700, color: C.inkMuted,
+                        borderBottom: `1px solid ${C.lineStrong}`, textAlign: 'center', minWidth: 110,
+                    }}>
+                        Gizlət (test)
                     </Box>
                     {data.organizations.map(org => (
                         <Box key={org.id} sx={{
@@ -165,6 +195,9 @@ function OrgAccessMatrix() {
                                     <Typography sx={{fontSize: 13.5, fontWeight: row.isSub ? 500 : 700, color: C.ink}}>
                                         {row.title}
                                     </Typography>
+                                    {!row.isSub && row.is_hidden && (
+                                        <Box component="span" sx={{ml: 0.5, fontSize: 10, fontWeight: 800, color: '#fff', backgroundColor: C.inkMuted, borderRadius: '6px', px: '6px', py: '1px'}}>GİZLİ</Box>
+                                    )}
                                 </Box>
                             </Box>
                             <Box sx={{display: 'table-cell', p: 0.5, borderBottom: `1px solid ${C.line}`, textAlign: 'center'}}>
@@ -191,6 +224,17 @@ function OrgAccessMatrix() {
                                         />
                                     </Tooltip>
                                 )}
+                            </Box>
+                            <Box sx={{display: 'table-cell', p: 0.5, borderBottom: `1px solid ${C.line}`, textAlign: 'center'}}>
+                                {row.isSub ? <Typography sx={{fontSize: 11, color: C.inkFaint}}>—</Typography>
+                                    : savingKey === `module_hidden:${row.id}` ? <CircularProgress size={16} sx={{color: C.gold}}/>
+                                    : (
+                                        <Tooltip title={row.is_hidden ? 'Modul gizlidir: yalnız superuser görür. Geri qaytarmaq üçün söndürün.' : 'Aktiv edilsə, modul menyuda və ana səhifədə hamıdan (superuser istisna) gizlənir - test rejimi üçün'}>
+                                            <Switch size="small" checked={!!row.is_hidden} onChange={(e) => toggleHidden(row.id, e.target.checked)}
+                                                    inputProps={{'aria-label': `${row.title} modulunu gizlət`}}
+                                                    sx={{'& .Mui-checked': {color: C.gold}, '& .Mui-checked + .MuiSwitch-track': {backgroundColor: C.gold}}}/>
+                                        </Tooltip>
+                                    )}
                             </Box>
                             {data.organizations.map(org => {
                                 const target = row.isSub ? 'sub_module' : 'module';

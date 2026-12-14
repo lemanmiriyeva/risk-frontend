@@ -353,7 +353,7 @@ function Sidebar({modules, loading, pathname, collapsed, onToggleCollapsed, top}
                         const subs = m.sub_modules || [];
                         const baseHref = `/${m.url_endpoint}`;
                         const common = {
-                            href: baseHref, label: m.title, Icon: moduleIcon(m.url_endpoint), accent: moduleAccent(m.url_endpoint),
+                            href: baseHref, label: m.is_hidden ? `${m.title} (gizli)` : m.title, Icon: moduleIcon(m.url_endpoint), accent: moduleAccent(m.url_endpoint),
                             active: currentKey === m.url_endpoint, subs, pathname, baseHref,
                         };
                         return collapsed

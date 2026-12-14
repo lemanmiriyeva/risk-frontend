@@ -13,6 +13,7 @@ import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 import SearchIcon from '@mui/icons-material/Search';
+import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
 import ExtensionOutlinedIcon from '@mui/icons-material/ExtensionOutlined';
 import DomainOutlinedIcon from '@mui/icons-material/DomainOutlined';
@@ -289,6 +290,71 @@ const LEVEL_HELP = [
     {key: 'user', color: C.gold, title: 'İstifadəçi', text: 'modula daxil olub işləyə bilər'},
     {key: 'admin', color: C.success, title: 'Admin', text: 'məzmunu əlavə edir və idarə edir'},
 ];
+
+/* ====================================================================== */
+/* Modulların görünməsi (yalnız superuser): test rejimindəki modulu gizlət  */
+/* ====================================================================== */
+function ModuleVisibilityPanel() {
+    const {enqueueSnackbar} = useSnackbar();
+    const [modules, setModules] = useState(null);
+    const [busyId, setBusyId] = useState(null);
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const res = await service_api.get(NEXT_API_ENDPOINTS.CORE.MODULE_ORG_ACCESS);
+                setModules(res.data?.modules || []);
+            } catch (err) {
+                setModules([]);
+            }
+        })();
+    }, []);
+
+    async function toggle(m, grant) {
+        setBusyId(m.id);
+        try {
+            await service_api.post(NEXT_API_ENDPOINTS.CORE.MODULE_ORG_ACCESS, {target: 'module_hidden', id: m.id, grant});
+            setModules(prev => prev.map(x => x.id === m.id ? {...x, is_hidden: grant} : x));
+            refreshUserModules();
+            enqueueSnackbar(grant ? `«${m.title}» gizlədildi: yalnız superuser görür.` : `«${m.title}» yenidən göstərilir.`, {variant: 'success'});
+        } catch (err) {
+            enqueueSnackbar(handleError(err), {variant: 'error'});
+        } finally {
+            setBusyId(null);
+        }
+    }
+
+    if (!modules || !modules.length) return null;
+    const hiddenCount = modules.filter(m => m.is_hidden).length;
+    return (
+        <Box sx={{mb: 2.5, p: 2, borderRadius: '12px', border: `1px solid ${C.line}`, backgroundColor: C.surfaceRaised}}>
+            <Box sx={{display: 'flex', alignItems: 'center', gap: 1, mb: 0.5}}>
+                <VisibilityOffOutlinedIcon sx={{fontSize: 19, color: C.inkMuted}}/>
+                <Typography sx={{fontSize: 14, fontWeight: 700, color: C.ink}}>Modulların görünməsi</Typography>
+                {hiddenCount > 0 && <Typography sx={{fontSize: 12, color: C.inkMuted}}>· {hiddenCount} modul gizlidir</Typography>}
+            </Box>
+            <Typography sx={{fontSize: 12.5, color: C.inkMuted, mb: 1.5}}>
+                Test rejimindəki modulu gizlədin: menyuda və ana səhifədə yalnız siz (superuser) görürsünüz, digərləri icazəsi olsa belə görmür.
+            </Typography>
+            <Box sx={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 1}}>
+                {modules.map(m => (
+                    <Box key={m.id} sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, px: 1.5, py: 0.5,
+                        borderRadius: '10px', backgroundColor: C.surface, border: `1px solid ${m.is_hidden ? C.inkMuted : C.line}`}}>
+                        <Typography sx={{fontSize: 13.5, fontWeight: 600, color: C.ink, opacity: m.is_hidden ? 0.6 : 1}}>{m.title}</Typography>
+                        <Box sx={{display: 'flex', alignItems: 'center', gap: 0.5}}>
+                            <Typography sx={{fontSize: 11.5, color: C.inkMuted}}>{m.is_hidden ? 'Gizli' : 'Görünür'}</Typography>
+                            {busyId === m.id ? <CircularProgress size={18} sx={{color: C.gold, mx: 1}}/> : (
+                                <Switch size="small" checked={!!m.is_hidden} onChange={(e) => toggle(m, e.target.checked)}
+                                        inputProps={{'aria-label': `${m.title} modulunu gizlət`}}
+                                        sx={{'& .Mui-checked': {color: C.gold}, '& .Mui-checked + .MuiSwitch-track': {backgroundColor: C.gold}}}/>
+                            )}
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+    );
+}
 
 function initials(name) {
     return (name || '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -1057,6 +1123,7 @@ export default function ModulePermissionsPage({isSuperUser}) {
 
     return (
         <Box sx={cardSx}>
+            {isSuperUser && <ModuleVisibilityPanel/>}
             {/* Səviyyələrin qısa izahı */}
             <Box sx={{
                 display: 'flex', gap: {xs: 1.25, md: 3}, flexWrap: 'wrap', alignItems: 'center',

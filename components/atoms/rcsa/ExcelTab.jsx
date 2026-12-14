@@ -62,7 +62,7 @@ export default function ExcelTab() {
         <Box sx={{display: 'grid', gap: 2.5, maxWidth: 980}}>
             <Step n={1} title="Şablonu yükləyin">
                 <Typography sx={{fontSize: 13.5, color: C.inkMuted, mb: 2}}>
-                    Şablonda «Risklər», «Nəzarətlər» və «Risk-Nəzarət» vərəqləri var. Reyestr faylı da (<b>«Risklər reyestri»</b> və <b>«RCSA»</b> vərəqləri) birbaşa yüklənə bilər: «Risklər reyestri» risk cədvəlinə, «RCSA» nəzarətlərə düşür və risk-nəzarət əlaqələri avtomatik qurulur.
+                    Şablon və ya reyestr faylı (<b>«Risklər reyestri»</b> + <b>«RCSA»</b>) qəbul olunur.
                 </Typography>
                 <Box sx={{display: 'flex', gap: 1.5, flexWrap: 'wrap'}}>
                     <Button variant="contained" startIcon={<FileDownloadOutlinedIcon/>} onClick={() => download(false)} sx={{textTransform: 'none', fontWeight: 600}}>Boş şablonu yüklə</Button>
@@ -72,8 +72,7 @@ export default function ExcelTab() {
 
             <Step n={2} title="Doldurulmuş faylı yükləyin">
                 <Typography sx={{fontSize: 13.5, color: C.inkMuted, mb: 2}}>
-                    Fayl əvvəlcə yalnız <b>yoxlanılır</b> (heç nə yazılmır). Xəta varsa sətir nömrəsi ilə göstərilir; xəta yoxdursa təsdiqləyib daxil edirsiniz.
-                    Bir sətirdə belə xəta olsa heç nə daxil edilmir.
+                    Fayl əvvəlcə yoxlanılır, təsdiqdən sonra daxil edilir.
                 </Typography>
                 <Box sx={{display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap'}}>
                     <Button component="label" variant="outlined" startIcon={<UploadFileOutlinedIcon/>} disabled={busy} sx={{textTransform: 'none', fontWeight: 600}}>

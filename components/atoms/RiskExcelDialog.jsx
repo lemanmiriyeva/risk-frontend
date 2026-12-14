@@ -61,8 +61,7 @@ export default function RiskExcelDialog({open, onClose, onImported}) {
             <DialogTitle sx={{fontWeight: 600}}>Excel ilə risk yükləmə</DialogTitle>
             <DialogContent>
                 <Typography sx={{fontSize: 13.5, color: C.inkMuted, mb: 2}}>
-                    «Risklər» / «Risklər reyestri» vərəqi risk cədvəlinə düşür. Faylda «RCSA» (və ya «Nəzarətlər», «Risk-Nəzarət») vərəqi də
-                    varsa, nəzarətlər və risk-nəzarət əlaqələri RCSA-ya da əlavə olunur (RCSA kataloqunu idarə etmək icazəsi olanlar üçün). Fayl əvvəlcə <b>yoxlanılır</b>, xəta yoxdursa təsdiqləyib daxil edirsiniz.
+                    Fayl əvvəlcə yoxlanılır, təsdiqdən sonra daxil edilir.
                 </Typography>
                 <Box sx={{display: 'flex', gap: 1.5, alignItems: 'center', flexWrap: 'wrap'}}>
                     <Button variant="outlined" startIcon={<FileDownloadOutlinedIcon/>} onClick={download} sx={{textTransform: 'none', fontWeight: 600}}>Şablonu yüklə</Button>
